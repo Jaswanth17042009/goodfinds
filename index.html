@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goodfinds | Product Recommendations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">good<span>finds.</span></div>
+    <nav>
+        <a href="#discover">Discover</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+    </nav>
+    <div class="avatar">U</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">A LITTLE MORE YOU</p>
+            <h1>Find things you'll <em>actually love.</em></h1>
+            <p>Discover products based on your interests
+               and what people with similar tastes enjoy.</p>
+            <button onclick="openInterests()">
+                Personalise my picks
+            </button>
+        </div>
+
+        <div class="hero-card">
+            <h2>Good recommendations should feel personal.</h2>
+            <p>Fresh finds • Similar tastes • New discoveries</p>
+        </div>
+    </section>
+
+    <section class="search-section" id="discover">
+        <input
+            type="text"
+            id="search"
+            placeholder="Search products..."
+            oninput="renderProducts()"
+        >
+    </section>
+
+    <section>
+        <h2>Your discovery shelf</h2>
+        <p>Products selected for your interests.</p>
+
+        <div class="filters">
+            <button onclick="setCategory('All')">All</button>
+            <button onclick="setCategory('Tech')">Tech</button>
+            <button onclick="setCategory('Books')">Books</button>
+            <button onclick="setCategory('Home')">Home</button>
+            <button onclick="setCategory('Fitness')">Fitness</button>
+        </div>
+
+        <div class="product-grid" id="products"></div>
+    </section>
+
+    <section class="info-section" id="how">
+        <h2>How recommendations work</h2>
+        <p>
+            We combine similar products and similar users'
+            interests to suggest relevant items.
+        </p>
+    </section>
+
+    <section class="info-section" id="privacy">
+        <h2>Your privacy matters</h2>
+        <p>
+            This demo uses an anonymous profile instead
+            of your real name.
+        </p>
+    </section>
+
+</main>
+
+<div id="interestModal" class="modal">
+    <div class="modal-content">
+        <h2>What are you interested in?</h2>
+        <p>Select at least three interests.</p>
+
+        <div id="interestOptions"></div>
+
+        <button onclick="saveInterests()">
+            Save interests
+        </button>
+        <button onclick="closeInterests()">
+            Close
+        </button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
